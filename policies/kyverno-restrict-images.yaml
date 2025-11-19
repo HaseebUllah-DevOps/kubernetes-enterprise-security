@@ -1,0 +1,17 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restrict-image-registry
+spec:
+  validationFailureAction: enforce
+  rules:
+    - name: allow-trusted-registry
+      match:
+        resources:
+          kinds: ["Pod"]
+      validate:
+        message: "Image must come from trusted registry"
+        pattern:
+          spec:
+            containers:
+              - image: "ghcr.io/trusted/*"
