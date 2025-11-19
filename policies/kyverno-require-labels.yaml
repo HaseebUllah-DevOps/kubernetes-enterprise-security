@@ -1,0 +1,17 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-app-label
+spec:
+  validationFailureAction: enforce
+  rules:
+    - name: require-app-label
+      match:
+        resources:
+          kinds: ["Deployment","Pod"]
+      validate:
+        message: "All workloads must have app label"
+        pattern:
+          metadata:
+            labels:
+              app: "?*"
